@@ -13,4 +13,4 @@
 
 [ ] Pokemona turnīrs
 
-[ ] Pokemona īpašas spējas
+[ ] Pokemona īpašās spējas
