@@ -1,13 +1,17 @@
 package Janis_Rolavs;
 
 
+import java.util.Scanner;
+
 import javax.swing.JOptionPane;
 
 public class Pokedatnis {
-public String konti[] = new String [100];
+public static String konti[] = new String [100];
+public static String paroles[] = new String [konti.length];
+public static Scanner scan = new Scanner(System.in);
 
 	public static void main(String[] args) {
-		String izvelne;
+		String izvelne, parole, vards;
 		String[] darbibas = {"Kontu izveide", 
 				"Login", "Apturēt"};
 		
@@ -19,11 +23,34 @@ public String konti[] = new String [100];
 			
 			switch(izvelne) {
 			case "Kontu izveide": 
-				Metodes.kontuIzveide();
+				vards = JOptionPane.showInputDialog(null, "Lietotājvārds: ", "Jautājums", JOptionPane.QUESTION_MESSAGE);
+				if(vards == null || vards.isBlank())
+					break;
+				for(int i = 0; i<konti.length; i++) {
+					if(konti[i] == null) {
+						konti[i] = vards;
+						System.out.println(konti[i]);
+						break;
+					}else if(konti[i] == vards) {
+						JOptionPane.showMessageDialog(null, "Lietotājvārds ir aizņemts!", "Brīdinājums", JOptionPane.WARNING_MESSAGE);
+						break;
+					}
+				}
+				do {
+				parole = JOptionPane.showInputDialog(null, "Ievadi paroli:", "Jautājums", JOptionPane.QUESTION_MESSAGE);
+				}while(parole == null || parole.isBlank());
+				for(int i = 0; i<paroles.length; i++) {
+					if(paroles[i] == null) {
+					paroles[i] = parole;
+					System.out.println(paroles[i]);
+					JOptionPane.showMessageDialog(null, "Konts veiksmīgi uztaisīts!");
+					break;
+					}
+				}
 				break;
 				
 			case "Login":
-				Metodes.kontuPieslegsanas();
+				Metodes.kontuPieslegsanas(konti, paroles);
 				break;
 				
 				
