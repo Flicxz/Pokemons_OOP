@@ -10,10 +10,15 @@ public static String konti[] = new String [100];
 public static String paroles[] = new String [konti.length];
 public static Scanner scan = new Scanner(System.in);
 
+public static void izveletiesP() {
+	String[] elements = {"Electric", "Water", "Fire"};
+}
+
 	public static void main(String[] args) {
+		boolean login = false;
 		String izvelne, parole, vards;
 		String[] darbibas = {"Kontu izveide", 
-				"Login", "Apturēt"};
+				"Login", "Izvēlēties pokemonu", "Apturēt"};
 		
 		do {
 			izvelne = (String)JOptionPane.showInputDialog(null, 
@@ -50,10 +55,18 @@ public static Scanner scan = new Scanner(System.in);
 				break;
 				
 			case "Login":
-				Metodes.kontuPieslegsanas(konti, paroles);
+				if(Metodes.kontuPieslegsanas(konti, paroles) == "Konts nav atrasts!") {
+				JOptionPane.showMessageDialog(null, "Konts nav atrasts!", "Brīdinājums", JOptionPane.WARNING_MESSAGE);
 				break;
+				}else
+				login = true;
 				
-				
+			case "Izvēlēties pokemonu":
+				if(login == false) {
+					JOptionPane.showMessageDialog(null, "Sākumā pieslēdzies kontā!", "Brīdinājums", JOptionPane.WARNING_MESSAGE);
+					break;
+				}else	
+				izveletiesP();
 				
 
 	}
