@@ -1,0 +1,4 @@
+TRENERIS|Janius2
+POKEMONS|fire|Charmander|20|1|100|100
+POKEMONS|electric|Pikachu|20|1|100|100
+POKEMONS|water|Vaporeon|20|1|100|100
