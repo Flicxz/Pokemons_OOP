@@ -1,24 +1,80 @@
 package Janis_Rolavs;
 
 
+import java.io.IOException;
+import java.net.MalformedURLException;
 import java.util.Scanner;
 
+import javax.sound.sampled.LineUnavailableException;
+import javax.sound.sampled.UnsupportedAudioFileException;
 import javax.swing.JOptionPane;
 
 public class Pokedatnis {
-public static String konti[] = new String [100];
-public static String paroles[] = new String [konti.length];
 public static Scanner scan = new Scanner(System.in);
 
+
+
 public static void izveletiesP() {
+	String izv;
 	String[] elements = {"Electric", "Water", "Fire"};
+	String[] pokemoni = new String [5];
+	Object[] Pokemoni = new Object [100];
+	izv = (String)JOptionPane.showInputDialog(null, 
+			"Izvēlies elementu", "Izvēle", JOptionPane.QUESTION_MESSAGE,
+			null, elements, elements[0]);
+	String element, name;
+	int power = 20, level = 1, HP = 100, maxHP = 100;
+	int pIndekss = -1;
+	 switch (izv) {
+     case "Electric":
+    	 if(pIndekss > 100)
+     		JOptionPane.showMessageDialog(null, "Pokemonu limits sasniegts!", "Brīdinājums", JOptionPane.WARNING_MESSAGE);
+    	 
+    	 pIndekss++;
+    	 element = "electric";
+         pokemoni = new String[]{"Pikachu", "Jolteon", "Zapdos", "Luxray", "Magnezone"};
+         izv = (String)JOptionPane.showInputDialog(null, 
+     			"Izvēlies pokemonu", "Izvēle", JOptionPane.QUESTION_MESSAGE,
+     			null, pokemoni, pokemoni[0]);
+         name = izv;
+         Pokemoni[pIndekss] = new ElektriskaisP(element, name, power, level, HP, maxHP);
+         JOptionPane.showMessageDialog(null, "Jūs izvēlējāties " + name + ", kuram elements ir " + element);
+         break;
+     case "Water":
+    	 if(pIndekss > 100)
+     		JOptionPane.showMessageDialog(null, "Pokemonu limits sasniegts!", "Brīdinājums", JOptionPane.WARNING_MESSAGE);
+    	 
+    	 pIndekss++;
+    	 element = "water";
+         pokemoni = new String[]{"Squirtle", "Gyarados", "Vaporeon", "Blastoise", "Greninja"};
+         izv = (String)JOptionPane.showInputDialog(null, 
+      			"Izvēlies pokemonu", "Izvēle", JOptionPane.QUESTION_MESSAGE,
+      			null, pokemoni, pokemoni[0]);
+         name = izv;
+         Pokemoni[pIndekss] = new UdensP(element, name, power, level, HP, maxHP);
+         JOptionPane.showMessageDialog(null, "Jūs izvēlējāties " + name + ", kuram elements ir " + element);
+         break;
+     case "Fire":
+    	 if(pIndekss > 100)
+    		JOptionPane.showMessageDialog(null, "Pokemonu limits sasniegts!", "Brīdinājums", JOptionPane.WARNING_MESSAGE);
+    		 
+    	 pIndekss++;
+    	 element = "fire";
+         pokemoni = new String[]{"Charmander", "Charizard", "Arcanine", "Flareon", "Blaziken"};
+         izv = (String)JOptionPane.showInputDialog(null, 
+      			"Izvēlies pokemonu", "Izvēle", JOptionPane.QUESTION_MESSAGE,
+      			null, pokemoni, pokemoni[0]);
+         name = izv;
+         Pokemoni[pIndekss] = new UgunsP(element, name, power, level, HP, maxHP);
+         JOptionPane.showMessageDialog(null, "Jūs izvēlējāties " + name + ", kuram elements ir " + element);
+         break;
+ }
 }
 
-	public static void main(String[] args) {
-		boolean login = false;
-		String izvelne, parole, vards;
-		String[] darbibas = {"Kontu izveide", 
-				"Login", "Izvēlēties pokemonu", "Apturēt"};
+	public static void main(String[] args)  throws MalformedURLException,
+	UnsupportedAudioFileException, IOException, LineUnavailableException{
+		String izvelne;
+		String[] darbibas = {"Izvēlēties pokemonu", "Apturēt"};
 		
 		do {
 			izvelne = (String)JOptionPane.showInputDialog(null, 
@@ -27,50 +83,12 @@ public static void izveletiesP() {
 			
 			
 			switch(izvelne) {
-			case "Kontu izveide": 
-				vards = JOptionPane.showInputDialog(null, "Lietotājvārds: ", "Jautājums", JOptionPane.QUESTION_MESSAGE);
-				if(vards == null || vards.isBlank())
-					break;
-				for(int i = 0; i<konti.length; i++) {
-					if(konti[i] == null) {
-						konti[i] = vards;
-						System.out.println(konti[i]);
-						break;
-					}else if(konti[i] == vards) {
-						JOptionPane.showMessageDialog(null, "Lietotājvārds ir aizņemts!", "Brīdinājums", JOptionPane.WARNING_MESSAGE);
-						break;
-					}
-				}
-				do {
-				parole = JOptionPane.showInputDialog(null, "Ievadi paroli:", "Jautājums", JOptionPane.QUESTION_MESSAGE);
-				}while(parole == null || parole.isBlank());
-				for(int i = 0; i<paroles.length; i++) {
-					if(paroles[i] == null) {
-					paroles[i] = parole;
-					System.out.println(paroles[i]);
-					JOptionPane.showMessageDialog(null, "Konts veiksmīgi uztaisīts!");
-					break;
-					}
-				}
-				break;
-				
-			case "Login":
-				if(Metodes.kontuPieslegsanas(konti, paroles) == "Konts nav atrasts!") {
-				JOptionPane.showMessageDialog(null, "Konts nav atrasts!", "Brīdinājums", JOptionPane.WARNING_MESSAGE);
-				break;
-				}else
-				login = true;
-				
 			case "Izvēlēties pokemonu":
-				if(login == false) {
-					JOptionPane.showMessageDialog(null, "Sākumā pieslēdzies kontā!", "Brīdinājums", JOptionPane.WARNING_MESSAGE);
-					break;
-				}else	
 				izveletiesP();
-				
-
+				break;
 	}
 		}while(izvelne != "Apturēt");
 	}
 
 }
+
