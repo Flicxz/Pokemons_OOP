@@ -88,7 +88,7 @@ public class Pokedatnis {
             UnsupportedAudioFileException, IOException, LineUnavailableException {
         Metodes.ieladetNoFaila(fails);
         String izvelne;
-        String[] darbibas = {"Ievadīt trenera vārdu", "Izvēlēties pokemonu", "Apturēt"};
+        String[] darbibas = {"Ievadīt trenera vārdu", "Izvēlēties pokemonu", "Treneri", "Apskatīt trenerus un pokemonus", "Apturēt"};
 
         do {
             izvelne = (String) JOptionPane.showInputDialog(null,
@@ -103,11 +103,19 @@ public class Pokedatnis {
             	case "Ievadīt trenera vārdu":
             		do {
             		tVards = JOptionPane.showInputDialog(null, "Kā sauks treneri?");
-            		}while(tVards.isEmpty());
+            		}while(tVards == null || tVards.trim().isEmpty());
             		break;
             		
                 case "Izvēlēties pokemonu":
                     izveletiesP();
+                    break;
+                    
+                case "Treneri":
+                    Metodes.saglabatieTreneri();
+                    break;
+
+                case "Apskatīt trenerus un pokemonus":
+                    Metodes.apskatitFailu(fails);
                     break;
                 	
             }
