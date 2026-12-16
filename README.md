@@ -5,12 +5,12 @@
 
 [x] Pokemona dati
 
-[ ] Pokemona cīņas
+[x] Pokemona cīņas
 
 [x] Pokemona līmeņi
 
 [ ] Pokemona atšķirīgi atribūti
 
-[ ] Pokemona turnīrs
+[x] Pokemona turnīrs
 
-[ ] Pokemona īpašās spējas
+[x] Pokemona īpašās spējas
