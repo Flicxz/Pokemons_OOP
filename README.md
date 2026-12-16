@@ -1,13 +1,13 @@
 # Objektorientēta pokemon programma
 ## Programma, kas ļaus lietotājam izvēleties pokemonu ar kuru sākt, audzēt viņu, uztaisīt stiprāku, un protams cīnīties ar citiem pokemoniem.
 
-[ ] Trenera izveide
+[x] Trenera izveide
 
-[ ] Pokemona dati
+[x] Pokemona dati
 
 [ ] Pokemona cīņas
 
-[ ] Pokemona līmeņi
+[x] Pokemona līmeņi
 
 [ ] Pokemona atšķirīgi atribūti
 

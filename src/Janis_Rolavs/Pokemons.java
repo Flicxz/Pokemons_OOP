@@ -1,5 +1,7 @@
 package Janis_Rolavs;
 
+import javax.swing.JOptionPane;
+
 public class Pokemons {
 private String element, name;
 private int power, level, HP, maxHP;
@@ -29,7 +31,6 @@ public int noteiktMaxHP() {
 	return maxHP;
 }
 public int noteiktPower() {
-	power = 23*level;
 	return power;
 }
 
