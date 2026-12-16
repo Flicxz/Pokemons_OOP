@@ -44,56 +44,6 @@ public class Metodes {
 	    JOptionPane.showMessageDialog(null, saturs.toString(), "Informācija", JOptionPane.INFORMATION_MESSAGE);
 	}
 
-	public static void saglabatieTreneri() {
-	    if (Pokedatnis.tVards == null || Pokedatnis.tVards.isBlank()) {
-	        JOptionPane.showMessageDialog(null, "Nav saglabātu treneru!");
-	        return;
-	    }
-
-	    StringBuilder sb = new StringBuilder("Treneri:\n");
-	    sb.append("[0] ").append(Pokedatnis.tVards).append(" — Pokemoni: ");
-	    if (Pokedatnis.pIndekss < 0) {
-	        sb.append("nav");
-	    } else {
-	        for (int i = 0; i <= Pokedatnis.pIndekss; i++) {
-	            if (Pokedatnis.Pokemoni[i] instanceof ElektriskaisP p) {
-	                sb.append(p.noteiktName());
-	            } else if (Pokedatnis.Pokemoni[i] instanceof UdensP p) {
-	                sb.append(p.noteiktName());
-	            } else if (Pokedatnis.Pokemoni[i] instanceof UgunsP p) {
-	                sb.append(p.noteiktName());
-	            } else {
-	                sb.append(Pokedatnis.Pokemoni[i]);
-	            }
-	            if (i < Pokedatnis.pIndekss) sb.append(", ");
-	        }
-	    }
-
-	    sb.append("\nIevadi trenera indeksu, lai ieietu profilā:");
-	    String ievade = JOptionPane.showInputDialog(null, sb.toString(), "Treneri", JOptionPane.QUESTION_MESSAGE);
-	    if (ievade == null || ievade.trim().isEmpty()) return;
-
-	    try {
-	        int idx = Integer.parseInt(ievade.trim());
-	        if (idx == 0) {
-	            StringBuilder profils = new StringBuilder("Trenera profils: " + Pokedatnis.tVards + "\nPokemoni:\n");
-	            for (int i = 0; i <= Pokedatnis.pIndekss; i++) {
-	                if (Pokedatnis.Pokemoni[i] instanceof ElektriskaisP p) {
-	                    profils.append(i).append(". ").append(p.noteiktName()).append(" (").append(p.noteiktElementu()).append(", HP: ").append(p.noteiktHP()).append("/").append(p.noteiktMaxHP()).append(", Lvl: ").append(p.noteiktlevel()).append(")\n");
-	                } else if (Pokedatnis.Pokemoni[i] instanceof UdensP p) {
-	                    profils.append(i).append(". ").append(p.noteiktName()).append(" (").append(p.noteiktElementu()).append(", HP: ").append(p.noteiktHP()).append("/").append(p.noteiktMaxHP()).append(", Lvl: ").append(p.noteiktlevel()).append(")\n");
-	                } else if (Pokedatnis.Pokemoni[i] instanceof UgunsP p) {
-	                    profils.append(i).append(". ").append(p.noteiktName()).append(" (").append(p.noteiktElementu()).append(", HP: ").append(p.noteiktHP()).append("/").append(p.noteiktMaxHP()).append(", Lvl: ").append(p.noteiktlevel()).append(")\n");
-	                }
-	            }
-	            JOptionPane.showMessageDialog(null, profils.toString(), "Informācija", JOptionPane.INFORMATION_MESSAGE);
-	        } else {
-	            JOptionPane.showMessageDialog(null, "Nepareizs trenera indekss!");
-	        }
-	    } catch (NumberFormatException e) {
-	        JOptionPane.showMessageDialog(null, "Lūdzu, ievadi skaitli!");
-	    }
-	}
 
 
 	public static void saglabatFaila(String fails) {
